@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body>
+
+ <nav class="navbar p-4 bg-black text-white">
+    <h1>
+        Yash TO-DO
+    </h1>
+
+ </nav>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-10 h-screen p-5 gap-4">
+
+  <div class="col-span-1 bg-slate-800 text-black p-4">
+    <button id="openBtn" class="border border-black px-2 py-1 rounded">
+      Add new task
+    </button>
+  </div>
+
+  <div class="col-span-3 bg-red-200 flex flex-col p-5" id="todoCol">
+    <h1 class="pb-5">Todo</h1>
+  </div>
+
+  <div class="col-span-3 bg-yellow-200 flex flex-col p-5" id="inProgressCol">
+    <h1 class="pb-5">In Progress</h1>
+  </div>
+
+  <div class="col-span-3 bg-green-200 flex flex-col p-5" id="doneCol">
+    <h1 class="pb-5">Done</h1>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div
+  id="taskModal"
+  class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50"
+>
+ 
+  <div class="bg-white w-[400px] rounded-lg p-6">
+    <h2 class="text-xl font-bold mb-4">Add New Task</h2>
+
+    <input
+      id="taskTitle"
+      type="text"
+      placeholder="Task title"
+      class="w-full border p-2 mb-3 rounded"
+    />
+
+    <textarea
+      id="taskDescription"
+      placeholder="Task description"
+      class="w-full border p-2 mb-3 rounded"
+    ></textarea>
+
+  
+<select
+  id="taskTime"
+  class="w-full border p-2 mb-4 rounded"
+>
+</select>
+
+
+    
+
+   
+    <div class="flex justify-end gap-2">
+      <button
+        id="closeBtn"
+        class="px-4 py-2 bg-gray-300 rounded"
+      >
+        Cancel
+      </button>
+
+      <button
+        id="saveTaskBtn"
+        class="px-4 py-2 bg-black text-white rounded"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="taskDetailsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+  <div class="bg-white p-6 rounded shadow w-80">
+    <h2 id="detailTitle" class="text-lg font-bold mb-2">Task Title</h2>
+    <p id="detailDescription" class="mb-4">Task description</p>
+    <p id="detailTimeRemaining" class="mb-4 font-medium"></p>
+
+    <label for="statusSelect" class="block mb-1 font-medium">Change Status:</label>
+    <select id="statusSelect" class="w-full border p-2 rounded mb-4">
+      <option value="todo">To Do</option>
+      <option value="inprogress">In Progress</option>
+      <option value="done">Done</option>
+    </select>
+
+    <div class="flex justify-end gap-2">
+      <button id="saveStatusBtn" class="bg-blue-500 text-white px-3 py-1 rounded">Save</button>
+      <button id="closeDetailsBtn" class="bg-gray-300 px-3 py-1 rounded">Close</button>
+      <button id="deleteTaskBtn"  class="bg-gray-300 px-3 py-1 rounded">Delete</button>
+    </div>
+  </div>
+</div>
+
+
+    
+</body>
+
+<script src="script.js">  </script>
+</html>
